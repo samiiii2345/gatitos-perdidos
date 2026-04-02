@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de gatitos perdidos en Chile. Reporta, edita y ayuda a encontrar gatos extraviados.">
+  <title>Gatitos Perdidos Chile — Catálogo de Reportes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SKIP LINK (accesibilidad) -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- HEADER -->
+  <header id="site-header" class="site-header" role="banner">
+    <nav class="nav-container" role="navigation" aria-label="Navegación principal">
+      <a href="#" class="logo" aria-label="Gatitos Perdidos Chile — Inicio">
+        <div class="logo-icon"><span class="iconify" data-icon="lucide:cat" aria-hidden="true"></span></div>
+        <span class="logo-text">Gatitos Perdidos</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#reportar">Reportar</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+      </ul>
+      <a href="#reportar" class="btn-primary nav-cta">
+        <span class="iconify" data-icon="lucide:plus-circle" aria-hidden="true"></span>
+        Reportar gatito
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación">
+        <span class="bar" id="bar1"></span>
+        <span class="bar" id="bar2"></span>
+        <span class="bar bar-short" id="bar3"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MENÚ MÓVIL -->
+  <div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú móvil" hidden>
+    <a href="#catalogo" class="mobile-link" data-mobile-link>Catálogo</a>
+    <a href="#reportar" class="mobile-link" data-mobile-link>Reportar gatito</a>
+    <a href="#como-funciona" class="mobile-link" data-mobile-link>Cómo funciona</a>
+  </div>
+
+  <!-- MAIN -->
+  <main id="contenido-principal" role="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-container">
+        <div class="hero-badge animate-on-scroll">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Más de 150 gatitos reunidos con sus familias en Chile
+        </div>
+        <h1 id="hero-titulo" class="hero-title animate-on-scroll">
+          Ayúdanos a encontrar<br>
+          <span class="title-accent">gatitos perdidos</span>
+        </h1>
+        <p class="hero-subtitle animate-on-scroll">
+          Un catálogo comunitario donde puedes reportar, editar publicaciones y ayudar a encontrar gatos extraviados en Chile.
+        </p>
+        <div class="hero-actions animate-on-scroll">
+          <a href="#reportar" class="btn-primary btn-lg">
+            <span class="iconify" data-icon="lucide:plus" aria-hidden="true"></span>
+            Reportar un gatito
+          </a>
+          <a href="#catalogo" class="btn-outline btn-lg">
+            <span class="iconify" data-icon="lucide:search" aria-hidden="true"></span>
+            Ver catálogo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section" aria-labelledby="como-titulo">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-label">Cómo funciona</span>
+          <h2 id="como-titulo" class="section-title">Encontrar un gatito es <span class="title-accent">más fácil de lo que piensas</span></h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card animate-on-scroll">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-icon"><span class="iconify" data-icon="lucide:camera" aria-hidden="true"></span></div>
+            <h3 class="step-title">Sube una foto</h3>
+            <p class="step-text">Toma una foto del gatito. Puedes arrastrarla o seleccionarla desde tu celular o computador.</p>
+          </article>
+          <article class="step-card animate-on-scroll">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-icon"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span></div>
+            <h3 class="step-title">Ubica el lugar</h3>
+            <p class="step-text">Indica la comuna o calle exacta donde se perdió para que vecinos cercanos puedan ayudar.</p>
+          </article>
+          <article class="step-card animate-on-scroll">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-icon"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span></div>
+            <h3 class="step-title">Edita cuando quieras</h3>
+            <p class="step-text">¿Tienes nuevos datos? Cambia la foto, el contacto, la recompensa o la descripción en cualquier momento.</p>
+          </article>
+          <article class="step-card animate-on-scroll">
+            <div class="step-number" aria-hidden="true">04</div>
+            <div class="step-icon"><span class="iconify" data-icon="lucide:heart" aria-hidden="true"></span></div>
+            <h3 class="step-title">Marca como encontrado</h3>
+            <p class="step-text">Cuando aparezca, márcalo. Todos verán la buena noticia reflejada en la tarjeta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="stats-section" aria-label="Estadísticas del catálogo">
+      <div class="stats-beam" aria-hidden="true"></div>
+      <div class="stats-container">
+        <div class="stat-item animate-on-scroll"><p class="stat-number">312</p><p class="stat-label">Reportes publicados</p></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item animate-on-scroll"><p class="stat-number">189</p><p class="stat-label">Gatitos encontrados</p></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item animate-on-scroll"><p class="stat-number">$2.5M</p><p class="stat-label">En recompensas</p></div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item animate-on-scroll"><p class="stat-number">15</p><p class="stat-label">Regiones activas</p></div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO REPORTAR -->
+    <section id="reportar" class="section section-alt" aria-labelledby="reportar-titulo">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-label">Reportar</span>
+          <h2 id="reportar-titulo" class="section-title">Publica el reporte de <span class="title-accent">un gatito perdido</span></h2>
+          <p class="section-desc">Sube una foto y completa los datos. Todo se procesa en tu navegador, no enviamos nada a servidores.</p>
+        </div>
+        <form id="form-reportar" class="report-form animate-on-scroll" novalidate>
+          <div class="form-group form-group-full">
+            <label for="foto-gatito" class="form-label">Foto del gatito <span class="required" aria-label="obligatorio">*</span></label>
+            <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Subir foto del gatito">
+              <input type="file" id="foto-gatito" name="foto" accept="image/jpeg,image/png,image/webp" class="sr-only" required>
+              <div class="upload-placeholder" id="upload-placeholder">
+                <span class="iconify upload-icon" data-icon="lucide:image-plus" aria-hidden="true"></span>
+                <p class="upload-text">Haz clic o arrastra una foto aquí</p>
+                <p class="upload-hint">JPG, PNG o WebP. Máximo 5 MB.</p>
+              </div>
+              <div class="upload-preview hidden" id="upload-preview">
+                <img id="preview-img" src="" alt="Vista previa de la foto del gatito" class="preview-img">
+                <button type="button" id="btn-quitar-foto" class="btn-remove-photo" aria-label="Quitar foto seleccionada">
+                  <span class="iconify" data-icon="lucide:x" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <p class="form-error hidden" id="foto-error" role="alert">Por favor, sube una foto del gatito</p>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nombre-gatito" class="form-label">Nombre <span class="required" aria-label="obligatorio">*</span></label>
+              <input type="text" id="nombre-gatito" name="nombre" required autocomplete="off" placeholder="Ej: Michi, Luna" class="form-input">
+              <p class="form-error hidden" id="nombre-error" role="alert">Introduce el nombre</p>
+            </div>
+            <div class="form-group">
+              <label for="lugar-gatito" class="form-label">¿Dónde se perdió? <span class="required" aria-label="obligatorio">*</span></label>
+              <input type="text" id="lugar-gatito" name="lugar" required autocomplete="off" placeholder="Ej: Plaza Italia, Av. Providencia..." class="form-input">
+              <p class="form-error hidden" id="lugar-error" role="alert">Indica dónde se perdió</p>
+            </div>
+            <div class="form-group">
+              <label for="contacto-gatito" class="form-label">Teléfono <span class="required" aria-label="obligatorio">*</span></label>
+              <input type="tel" id="contacto-gatito" name="contacto" required autocomplete="tel" placeholder="+56 9 1234 5678" class="form-input">
+              <p class="form-error hidden" id="contacto-error" role="alert">Introduce un teléfono válido</p>
+            </div>
+            <div class="form-group">
+              <label for="ciudad-gatito" class="form-label">Región/Comuna <span class="required" aria-label="obligatorio">*</span></label>
+              <select id="ciudad-gatito" name="ciudad" required class="form-input form-select">
+                <option value="" disabled selected>Selecciona una zona</option>
+                <option value="Santiago">Santiago (RM)</option>
+                <option value="Valparaíso">Valparaíso</option>
+                <option value="Concepción">Concepción (Bío Bío)</option>
+                <option value="La Serena">La Serena (Coquimbo)</option>
+                <option value="Temuco">Temuco (Araucanía)</option>
+                <option value="Antofagasta">Antofagasta</option>
+              </select>
+              <p class="form-error hidden" id="ciudad-error" role="alert">Selecciona una zona</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="recompensa-gatito" name="recompensa" class="sr-only">
+              <div class="checkbox-visual" id="checkbox-visual"><span class="iconify check-icon" data-icon="lucide:check" aria-hidden="true"></span></div>
+              <span class="checkbox-text">¿Ofreces recompensa?</span>
+            </label>
+            <div class="recompensa-field hidden" id="recompensa-field">
+              <label for="monto-recompensa" class="form-label form-label-inline">Monto (CLP):</label>
+              <input type="text" id="monto-recompensa" name="monto" placeholder="Ej: $10.000, $50.000..." class="form-input form-input-sm">
+            </div>
+          </div>
+          <div class="form-group form-group-full">
+            <label for="desc-gatito" class="form-label">Descripción <span class="text-muted">(opcional)</span></label>
+            <textarea id="desc-gatito" name="descripcion" rows="3" placeholder="Color, tamaño, collar, rasgos especiales..." class="form-input form-textarea"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary btn-lg" id="btn-submit">
+              <span class="iconify" data-icon="lucide:send" aria-hidden="true"></span>
+              Publicar reporte
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="section" aria-labelledby="catalogo-titulo">
+      <div class="section-container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-label">Catálogo</span>
+          <h2 id="catalogo-titulo" class="section-title">Gatitos reportados como <span class="title-accent">desaparecidos</span></h2>
+        </div>
+
+        <div class="filters" role="toolbar" aria-label="Filtrar gatitos por estado">
+          <button class="filter-btn active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="filter-btn" data-filter="perdido" aria-pressed="false">
+            <span class="iconify" data-icon="lucide:alert-circle" aria-hidden="true"></span> Perdidos
+          </button>
+          <button class="filter-btn" data-filter="encontrado" aria-pressed="false">
+            <span class="iconify" data-icon="lucide:check-circle" aria-hidden="true"></span> Encontrados
+          </button>
+        </div>
+
+        <div class="catalog-grid" id="catalogo-grid">
+
+          <!-- ==========================================
+               TARJETA 1: SIMBA
+               Foto: gato atigrado gris-marrón sentado junto
+               a un letrero "COFFEE ROSE" en calle de adoquines.
+               ========================================== -->
+          <article
+            class="cat-card"
+            data-estado="perdido"
+            data-nombre="Simba"
+            data-lugar="Av. Providencia"
+            data-ciudad="Santiago"
+            data-contacto="+56 9 1234 5678"
+            data-desc="Atigrado gris-marrón, visto junto a un local de café en la vereda. Orejas puntiagudas y mirada tranquila."
+            data-recompensa="true"
+            data-monto="$10.000"
+          >
+            <figure class="card-figure">
+              <img
+                src="https://z-cdn-media.chatglm.cn/files/60d76b62-8ccf-4bf7-be94-016e66d433ea.png?auth_key=1875164993-6391946161d548ffa68a977ba4c93301-0-ac1138681948266eef262cfa90401a78"
+                alt="Gato atigrado gris-marrón sentado en el suelo de adoquines junto a un letrero negro que dice COFFEE ROSE, en una calle con luz diurna"
+                class="card-img"
+                loading="lazy"
+                width="500"
+                height="400"
+              >
+              <span class="badge-reward" aria-label="Hay recompensa de $10.000">
+                <span class="iconify" data-icon="lucide:coins" aria-hidden="true"></span>
+                $10.000
+              </span>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-name">Simba</h3>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span><span>Av. Providencia, Santiago</span></div>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:+56912345678" class="card-link">+56 9 1234 5678</a></div>
+              <p class="card-desc">Atigrado gris-marrón, visto junto a un local de café en la vereda. Orejas puntiagudas y mirada tranquila.</p>
+              <div class="card-actions">
+                <button class="btn-found" aria-pressed="false" onclick="toggleFound(this)"><span class="iconify" data-icon="lucide:check" aria-hidden="true"></span><span class="btn-found-text">Marcar encontrado</span></button>
+                <button class="btn-edit" aria-label="Editar datos de Simba" onclick="openEditModal(this)"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span> Editar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==========================================
+               TARJETA 2: LUNA
+               Foto: gato negro con ojos amarillos brillantes
+               entre pasto verde, entorno natural.
+               ========================================== -->
+          <article
+            class="cat-card"
+            data-estado="perdido"
+            data-nombre="Luna"
+            data-lugar="Cerro Alegre"
+            data-ciudad="Valparaíso"
+            data-contacto="+56 9 8765 4321"
+            data-desc="Negra completamente, ojos amarillos brillantes. Vista entre pasto y vegetación, actitud alerta."
+            data-recompensa="false"
+            data-monto=""
+          >
+            <figure class="card-figure">
+              <img
+                src="https://z-cdn-media.chatglm.cn/files/9419af22-9f6e-4cdf-8bdc-81c97d6a16a3.png?auth_key=1875164993-dfd5f2b897f2495ca07436be2df30f0e-0-259d45d088194402c1fd69aaff51949c"
+                alt="Gato negro con ojos amarillos brillantes sentado entre pasto verde y vegetación densa, con actitud alerta"
+                class="card-img"
+                loading="lazy"
+                width="500"
+                height="400"
+              >
+            </figure>
+            <div class="card-body">
+              <h3 class="card-name">Luna</h3>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span><span>Cerro Alegre, Valparaíso</span></div>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:+56987654321" class="card-link">+56 9 8765 4321</a></div>
+              <p class="card-desc">Negra completamente, ojos amarillos brillantes. Vista entre pasto y vegetación, actitud alerta.</p>
+              <div class="card-actions">
+                <button class="btn-found" aria-pressed="false" onclick="toggleFound(this)"><span class="iconify" data-icon="lucide:check" aria-hidden="true"></span><span class="btn-found-text">Marcar encontrado</span></button>
+                <button class="btn-edit" aria-label="Editar datos de Luna" onclick="openEditModal(this)"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span> Editar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==========================================
+               TARJETA 3: NIEVE (ENCONTRADA — demo)
+               Foto: gato tricolor con ojos verdes claros,
+               fondo interior con tonos marrones y oscuros.
+               ========================================== -->
+          <article
+            class="cat-card card-found"
+            data-estado="encontrado"
+            data-nombre="Nieve"
+            data-lugar="Barrio Estación"
+            data-ciudad="Concepción"
+            data-contacto="+56 9 1122 3344"
+            data-desc="Tricolor con negro, marrón y blanco. Ojos verdes claros brillantes, distribución única de colores en la cara."
+            data-recompensa="false"
+            data-monto=""
+          >
+            <figure class="card-figure">
+              <img
+                src="https://z-cdn-media.chatglm.cn/files/433157c3-a580-4d1c-8769-618edd955ebc.png?auth_key=1875164993-089e318cf71e4e6c93c5a6ab78681fad-0-0c3b2a9bfb1a0c202de86aae6b84f127"
+                alt="Gato tricolor de negro, marrón y blanco con ojos verdes claros y orejas erguidas, fondo interior con tonos oscuros y madera"
+                class="card-img"
+                loading="lazy"
+                width="500"
+                height="400"
+              >
+              <span class="badge-found" aria-label="Este gatito ya fue encontrado">
+                <span class="iconify" data-icon="lucide:check-circle" aria-hidden="true"></span>
+                ENCONTRADO
+              </span>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-name"><s>Nieve</s></h3>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span><span>Barrio Estación, Concepción</span></div>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:+56911223344" class="card-link">+56 9 1122 3344</a></div>
+              <p class="card-desc">Tricolor con negro, marrón y blanco. Ojos verdes claros brillantes, distribución única de colores en la cara.</p>
+              <div class="card-actions">
+                <button class="btn-found btn-found-active" aria-pressed="true" onclick="toggleFound(this)"><span class="iconify" data-icon="lucide:undo-2" aria-hidden="true"></span><span class="btn-found-text">Desmarcar</span></button>
+                <button class="btn-edit" aria-label="Editar datos de Nieve" onclick="openEditModal(this)"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span> Editar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==========================================
+               TARJETA 4: PELUSA
+               Foto: gato atigrado con rayas negras sentado
+               dentro de una caja de cartón, ojos brillantes.
+               ========================================== -->
+          <article
+            class="cat-card"
+            data-estado="perdido"
+            data-nombre="Pelusa"
+            data-lugar="Av. Irarrázaval"
+            data-ciudad="Santiago"
+            data-contacto="+56 9 5556 6677"
+            data-desc="Atigrado con rayas negras y marrones, visto dentro de una caja de cartón con los ojos muy brillantes y orejas erguidas."
+            data-recompensa="true"
+            data-monto="$20.000"
+          >
+            <figure class="card-figure">
+              <img
+                src="https://z-cdn-media.chatglm.cn/files/6ba103eb-998f-446c-aa52-7baef4711038.png?auth_key=1875164993-8ba63cac5809465abbcb3361382b84d9-0-c1e0e31aff7ddd7455f319c71163abda"
+                alt="Gato atigrado con rayas negras y marrones sentado dentro de una caja de cartón, con ojos brillantes y orejas erguidas, fondo oscuro"
+                class="card-img"
+                loading="lazy"
+                width="500"
+                height="400"
+              >
+              <span class="badge-reward" aria-label="Hay recompensa de $20.000">
+                <span class="iconify" data-icon="lucide:coins" aria-hidden="true"></span>
+                $20.000
+              </span>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-name">Pelusa</h3>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span><span>Av. Irarrázaval, Santiago</span></div>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:+56955566677" class="card-link">+56 9 5556 6677</a></div>
+              <p class="card-desc">Atigrado con rayas negras y marrones, visto dentro de una caja de cartón con los ojos muy brillantes y orejas erguidas.</p>
+              <div class="card-actions">
+                <button class="btn-found" aria-pressed="false" onclick="toggleFound(this)"><span class="iconify" data-icon="lucide:check" aria-hidden="true"></span><span class="btn-found-text">Marcar encontrado</span></button>
+                <button class="btn-edit" aria-label="Editar datos de Pelusa" onclick="openEditModal(this)"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span> Editar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==========================================
+               TARJETA 5: CARAMELO
+               Foto: primer plano de cara de gato tricolor
+               con verde, marrón, negro y blanco, ojos verdes,
+               fondo claro difuso.
+               ========================================== -->
+          <article
+            class="cat-card"
+            data-estado="perdido"
+            data-nombre="Caramelo"
+            data-lugar="San Pedro"
+            data-ciudad="La Serena"
+            data-contacto="+56 9 3344 5566"
+            data-desc="Tricolor con distribución única de colores en la cara: marrón, negro y blanco. Ojos verdes claros y muy expresivos."
+            data-recompensa="false"
+            data-monto=""
+          >
+            <figure class="card-figure">
+              <img
+                src="https://z-cdn-media.chatglm.cn/files/722ded1e-7630-4822-9de0-bef7f274d0f9.png?auth_key=1875164993-05a91c95d82b4c91872d8e6b136b6417-0-6a0f64dcd4c959a965eab3844603a469"
+                alt="Primer plano de la cara de un gato tricolor con parches marrones, negros y blancos, ojos verdes claros, fondo claro y difuso"
+                class="card-img"
+                loading="lazy"
+                width="500"
+                height="400"
+              >
+            </figure>
+            <div class="card-body">
+              <h3 class="card-name">Caramelo</h3>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span><span>San Pedro, La Serena</span></div>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:+56933445566" class="card-link">+56 9 3344 5566</a></div>
+              <p class="card-desc">Tricolor con distribución única de colores en la cara: marrón, negro y blanco. Ojos verdes claros y muy expresivos.</p>
+              <div class="card-actions">
+                <button class="btn-found" aria-pressed="false" onclick="toggleFound(this)"><span class="iconify" data-icon="lucide:check" aria-hidden="true"></span><span class="btn-found-text">Marcar encontrado</span></button>
+                <button class="btn-edit" aria-label="Editar datos de Caramelo" onclick="openEditModal(this)"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span> Editar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==========================================
+               TARJETA 6: MANCHITAS (ENCONTRADA — demo)
+               Foto: gato atigrado con rayas negras durmiendo
+               plácidamente dentro de una caja de cartón
+               marrón, ojos cerrados, fondo claro.
+               ========================================== -->
+          <article
+            class="cat-card card-found"
+            data-estado="encontrado"
+            data-nombre="Manchitas"
+            data-lugar="Juriquilla"
+            data-ciudad="Temuco"
+            data-contacto="+56 9 7788 9900"
+            data-desc="Atigrado con rayas negras sobre fondo marrón. Fue encontrada durmiendo plácidamente dentro de una caja de cartón."
+            data-recompensa="true"
+            data-monto="$5.000"
+          >
+            <figure class="card-figure">
+              <img
+                src="https://z-cdn-media.chatglm.cn/files/2490c5c8-19ee-4bee-85a1-91e5a7be07d5.png?auth_key=1875164993-3fb44d290e1a4d31aea7b1e0c2b82225-0-2ee66e46ec836db538bcd5dc92c5a2a3"
+                alt="Gato atigrado con rayas negras durmiendo plácidamente dentro de una caja de cartón marrón abierta, ojos cerrados, fondo claro y minimalista"
+                class="card-img"
+                loading="lazy"
+                width="500"
+                height="400"
+              >
+              <span class="badge-found" aria-label="Este gatito ya fue encontrado">
+                <span class="iconify" data-icon="lucide:check-circle" aria-hidden="true"></span>
+                ENCONTRADO
+              </span>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-name"><s>Manchitas</s></h3>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span><span>Juriquilla, Temuco</span></div>
+              <div class="card-detail"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:+56977889900" class="card-link">+56 9 7788 9900</a></div>
+              <p class="card-desc">Atigrado con rayas negras sobre fondo marrón. Fue encontrada durmiendo plácidamente dentro de una caja de cartón.</p>
+              <div class="card-actions">
+                <button class="btn-found btn-found-active" aria-pressed="true" onclick="toggleFound(this)"><span class="iconify" data-icon="lucide:undo-2" aria-hidden="true"></span><span class="btn-found-text">Desmarcar</span></button>
+                <button class="btn-edit" aria-label="Editar datos de Manchitas" onclick="openEditModal(this)"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span> Editar</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="no-results hidden" id="no-results" role="status">
+          <span class="iconify" data-icon="lucide:search-x" aria-hidden="true"></span>
+          <p>No hay gatitos en esta categoría.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE EDICIÓN -->
+  <div id="edit-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 id="modal-titulo" class="modal-title">Editar reporte</h2>
+        <button id="btn-cerrar-modal" class="btn-close-modal" aria-label="Cerrar formulario de edición">
+          <span class="iconify" data-icon="lucide:x" aria-hidden="true"></span>
+        </button>
+      </div>
+      <form id="form-editar" class="report-form" novalidate>
+        <div class="form-group form-group-full">
+          <label for="edit-foto" class="form-label">Cambiar foto <span class="text-muted">(opcional — si no subes nada, se mantiene la actual)</span></label>
+          <div class="upload-zone upload-zone-sm" id="edit-upload-zone" role="button" tabindex="0" aria-label="Subir nueva foto para reemplazar la actual">
+            <input type="file" id="edit-foto" name="foto" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            <div class="upload-placeholder hidden" id="edit-upload-placeholder">
+              <span class="iconify upload-icon upload-icon-sm" data-icon="lucide:image-plus" aria-hidden="true"></span>
+              <p class="upload-text-sm">Seleccionar nueva foto</p>
+            </div>
+            <div class="upload-preview hidden" id="edit-upload-preview">
+              <img id="edit-preview-img" src="" alt="Vista previa de la nueva foto" class="preview-img">
+              <button type="button" id="btn-edit-quitar-foto" class="btn-remove-photo" aria-label="Descartar nueva foto y mantener la anterior">
+                <span class="iconify" data-icon="lucide:x" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div id="edit-current-photo" class="edit-current-photo">
+              <img id="edit-current-img" src="" alt="Foto actual del gatito" class="edit-current-img">
+              <p class="edit-current-label">Foto actual</p>
+            </div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-nombre" class="form-label">Nombre <span class="required" aria-label="obligatorio">*</span></label>
+            <input type="text" id="edit-nombre" name="nombre" required class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="edit-lugar" class="form-label">Lugar <span class="required" aria-label="obligatorio">*</span></label>
+            <input type="text" id="edit-lugar" name="lugar" required class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="edit-contacto" class="form-label">Teléfono <span class="required" aria-label="obligatorio">*</span></label>
+            <input type="tel" id="edit-contacto" name="contacto" required class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="edit-ciudad" class="form-label">Zona <span class="required" aria-label="obligatorio">*</span></label>
+            <select id="edit-ciudad" name="ciudad" required class="form-input form-select">
+              <option value="Santiago">Santiago (RM)</option>
+              <option value="Valparaíso">Valparaíso</option>
+              <option value="Concepción">Concepción (Bío Bío)</option>
+              <option value="La Serena">La Serena (Coquimbo)</option>
+              <option value="Temuco">Temuco (Araucanía)</option>
+              <option value="Antofagasta">Antofagasta</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="edit-recompensa" name="recompensa" class="sr-only">
+            <div class="checkbox-visual" id="edit-checkbox-visual"><span class="iconify check-icon" data-icon="lucide:check" aria-hidden="true"></span></div>
+            <span class="checkbox-text">¿Tiene recompensa?</span>
+          </label>
+          <div class="recompensa-field hidden" id="edit-recompensa-field">
+            <label for="edit-monto" class="form-label form-label-inline">Monto (CLP):</label>
+            <input type="text" id="edit-monto" name="monto" placeholder="Ej: $10.000..." class="form-input form-input-sm">
+          </div>
+        </div>
+        <div class="form-group form-group-full">
+          <label for="edit-desc" class="form-label">Descripción</label>
+          <textarea id="edit-desc" name="descripcion" rows="3" class="form-input form-textarea"></textarea>
+        </div>
+        <div class="form-actions form-actions-row">
+          <button type="button" id="btn-cancelar-edit" class="btn-outline">Cancelar</button>
+          <button type="submit" class="btn-primary"><span class="iconify" data-icon="lucide:save" aria-hidden="true"></span> Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-col">
+        <a href="#" class="logo" aria-label="Gatitos Perdidos Chile — Inicio">
+          <div class="logo-icon"><span class="iconify" data-icon="lucide:cat" aria-hidden="true"></span></div>
+          <span class="logo-text">Gatitos Perdidos</span>
+        </a>
+        <p class="footer-desc">Proyecto comunitario para reunir gatitos perdidos con sus familias en Chile.</p>
+      </div>
+      <nav class="footer-col" aria-label="Enlaces rápidos">
+        <h3 class="footer-heading">Navegación</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#reportar">Reportar</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3 class="footer-heading">Contacto</h3>
+        <ul class="footer-links" role="list">
+          <li class="footer-contact-item"><span class="iconify" data-icon="lucide:mail" aria-hidden="true"></span><a href="mailto:contacto@gatitosperdidos.cl">contacto@gatitosperdidos.cl</a></li>
+          <li class="footer-contact-item"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:+56912345678">+56 9 1234 5678</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Gatitos Perdidos Chile.</p>
+      <div class="footer-legal"><a href="#">Privacidad</a><a href="#">Términos</a></div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="iconify toast-icon" data-icon="lucide:check-circle" aria-hidden="true"></span>
+    <span id="toast-message">Mensaje</span>
+  </div>
+
+  <!-- JAVASCRIPT (idéntico al mensaje anterior) -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1'), bar2 = document.getElementById('bar2'), bar3 = document.getElementById('bar3');
+    const mobileLinks = mobileMenu.querySelectorAll('[data-mobile-link]');
+    let menuOpen = false;
+    function toggleMenu() {
+      menuOpen = !menuOpen; menuToggle.setAttribute('aria-expanded', menuOpen);
+      if (menuOpen) {
+        mobileMenu.hidden = false; mobileMenu.offsetHeight; mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden';
+        bar1.style.transform = 'rotate(45deg) translate(3px, 3px)'; bar2.style.opacity = '0';
+        bar3.style.transform = 'rotate(-45deg) translate(3px, -3px)'; bar3.style.width = '1.25rem'; bar3.style.marginLeft = '0';
+        mobileLinks[0]?.focus();
+      } else {
+        mobileMenu.classList.remove('open'); document.body.style.overflow = '';
+        bar1.style.transform = ''; bar2.style.opacity = ''; bar3.style.transform = ''; bar3.style.width = ''; bar3.style.marginLeft = '';
+        setTimeout(() => { mobileMenu.hidden = true; }, 300); menuToggle.focus();
+      }
+    }
+    menuToggle.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(l => l.addEventListener('click', () => { if (menuOpen) toggleMenu(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) toggleMenu(); });
+
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => { header.classList.toggle('nav-scrolled', window.scrollY > 60); }, { passive: true });
+
+    // Subida fotos - Reportar
+    const reportUploadZone = document.getElementById('upload-zone');
+    const reportFileInput = document.getElementById('foto-gatito');
+    const reportPlaceholder = document.getElementById('upload-placeholder');
+    const reportPreview = document.getElementById('upload-preview');
+    const reportPreviewImg = document.getElementById('preview-img');
+    const reportRemoveBtn = document.getElementById('btn-quitar-foto');
+
+    reportUploadZone.addEventListener('click', e => { if (!e.target.closest('#btn-quitar-foto')) reportFileInput.click(); });
+    reportUploadZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reportFileInput.click(); } });
+    reportUploadZone.addEventListener('dragover', e => { e.preventDefault(); reportUploadZone.classList.add('drag-over'); });
+    reportUploadZone.addEventListener('dragleave', () => reportUploadZone.classList.remove('drag-over'));
+    reportUploadZone.addEventListener('drop', e => { e.preventDefault(); reportUploadZone.classList.remove('drag-over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) { reportFileInput.files = e.dataTransfer.files; renderPreview(f, reportPreviewImg, reportPlaceholder, reportPreview, 'foto'); } });
+    reportFileInput.addEventListener('change', () => { if (reportFileInput.files[0]) renderPreview(reportFileInput.files[0], reportPreviewImg, reportPlaceholder, reportPreview, 'foto'); });
+    reportRemoveBtn.addEventListener('click', e => { e.stopPropagation(); reportFileInput.value = ''; reportPreviewImg.src = ''; reportPlaceholder.classList.remove('hidden'); reportPreview.classList.add('hidden'); });
+
+    // Subida fotos - Editar
+    const editUploadZone = document.getElementById('edit-upload-zone');
+    const editFileInput = document.getElementById('edit-foto');
+    const editPlaceholder = document.getElementById('edit-upload-placeholder');
+    const editPreviewDiv = document.getElementById('edit-upload-preview');
+    const editPreviewImg = document.getElementById('edit-preview-img');
+    const editRemoveBtn = document.getElementById('btn-edit-quitar-foto');
+    const editCurrentPhoto = document.getElementById('edit-current-photo');
+    const editCurrentImg = document.getElementById('edit-current-img');
+    let editNewImageSelected = false;
+
+    editUploadZone.addEventListener('click', e => { if (!e.target.closest('#btn-edit-quitar-foto') && !e.target.closest('#edit-current-photo')) editFileInput.click(); });
+    editUploadZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); editFileInput.click(); } });
+    editUploadZone.addEventListener('dragover', e => { e.preventDefault(); editUploadZone.classList.add('drag-over'); });
+    editUploadZone.addEventListener('dragleave', () => editUploadZone.classList.remove('drag-over'));
+    editUploadZone.addEventListener('drop', e => { e.preventDefault(); editUploadZone.classList.remove('drag-over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) { editFileInput.files = e.dataTransfer.files; editNewImageSelected = true; showEditNewPreview(f); } });
+    editFileInput.addEventListener('change', () => { if (editFileInput.files[0]) { editNewImageSelected = true; showEditNewPreview(editFileInput.files[0]); } });
+    editRemoveBtn.addEventListener('click', e => { e.stopPropagation(); editFileInput.value = ''; editNewImageSelected = false; editPreviewImg.src = ''; editPreviewDiv.classList.add('hidden'); editCurrentPhoto.classList.remove('hidden'); editPlaceholder.classList.add('hidden'); });
+
+    function showEditNewPreview(file) {
+      if (file.size > 5 * 1024 * 1024) { showToast('La imagen no debe superar los 5 MB', true); editNewImageSelected = false; return; }
+      const r = new FileReader(); r.onload = e => { editPreviewImg.src = e.target.result; editCurrentPhoto.classList.add('hidden'); editPlaceholder.classList.add('hidden'); editPreviewDiv.classList.remove('hidden'); }; r.readAsDataURL(file);
+    }
+
+    function renderPreview(file, imgEl, placeholderEl, previewEl, errPrefix) {
+      if (file.size > 5 * 1024 * 1024) { showToast('La imagen no debe superar los 5 MB', true); return; }
+      const r = new FileReader(); r.onload = e => { imgEl.src = e.target.result; placeholderEl.classList.add('hidden'); previewEl.classList.remove('hidden'); const err = document.getElementById(errPrefix + '-error'); if (err) err.classList.add('hidden'); }; r.readAsDataURL(file);
+    }
+
+    // Checkboxes
+    function setupCheckbox(cbId, fieldId, visId) {
+      const cb = document.getElementById(cbId), f = document.getElementById(fieldId), v = document.getElementById(visId);
+      cb.addEventListener('change', () => { f.classList.toggle('hidden', !cb.checked); v.classList.toggle('checkbox-checked', cb.checked); });
+    }
+    setupCheckbox('recompensa-gatito', 'recompensa-field', 'checkbox-visual');
+    setupCheckbox('edit-recompensa', 'edit-recompensa-field', 'edit-checkbox-visual');
+
+    // Validación form reportar
+    const form = document.getElementById('form-reportar');
+    function showError(id) { const e = document.getElementById(id + '-error'); const i = document.getElementById(id === 'foto' ? 'foto-gatito' : id + '-gatito'); if (e) e.classList.remove('hidden'); if (i) i.classList.add('input-error'); }
+    function clearError(id) { const e = document.getElementById(id + '-error'); const i = document.getElementById(id === 'foto' ? 'foto-gatito' : id + '-gatito'); if (e) e.classList.add('hidden'); if (i) i.classList.remove('input-error'); }
+    ['nombre', 'lugar', 'contacto', 'ciudad'].forEach(id => { const el = document.getElementById(id + '-gatito'); if (el) { el.addEventListener('blur', () => clearError(id)); el.addEventListener('input', () => clearError(id)); } });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault(); let v = true;
+      const n = document.getElementById('nombre-gatito').value.trim(), l = document.getElementById('lugar-gatito').value.trim(), c = document.getElementById('contacto-gatito').value.trim(), ci = document.getElementById('ciudad-gatito').value, f = reportFileInput.files[0];
+      if (!f) showError('foto'); if (!n) showError('nombre'); if (!l) showError('lugar'); if (!c) showError('contacto'); if (!ci) showError('ciudad');
+      if (!f || !n || !l || !c || !ci) { showToast('Completa todos los campos obligatorios', true); document.getElementById('nombre-gatito').focus(); return; }
+      const btn = document.getElementById('btn-submit'); const orig = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="iconify animate-spin" data-icon="lucide:loader-2"></span> Publicando...';
+      setTimeout(() => {
+        crearTarjeta({ nombre: n, lugar: l, contacto: c, ciudad: ci, desc: document.getElementById('desc-gatito').value.trim(), recompensa: document.getElementById('recompensa-gatito').checked, monto: document.getElementById('monto-recompensa').value.trim(), fotoSrc: reportPreviewImg.src });
+        form.reset(); reportPreviewImg.src = ''; reportPlaceholder.classList.remove('hidden'); reportPreview.classList.add('hidden');
+        document.getElementById('recompensa-field').classList.add('hidden'); document.getElementById('checkbox-visual').classList.remove('checkbox-checked');
+        btn.disabled = false; btn.innerHTML = orig; showToast('¡Reporte publicado! Tu gatito ya aparece en el catálogo.');
+        document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+      }, 1200);
+    });
+
+    // Crear tarjeta
+    function crearTarjeta(d) {
+      const grid = document.getElementById('catalogo-grid'); const a = document.createElement('article');
+      a.className = 'cat-card animate-on-scroll'; a.dataset.estado = 'perdido';
+      a.dataset.nombre = d.nombre; a.dataset.lugar = d.lugar; a.dataset.ciudad = d.ciudad; a.dataset.contacto = d.contacto; a.dataset.desc = d.desc || ''; a.dataset.recompensa = d.recompensa ? 'true' : 'false'; a.dataset.monto = d.monto || '';
+      let rew = (d.recompensa && d.monto) ? `<span class="badge-reward" aria-label="Hay recompensa de ${d.monto}"><span class="iconify" data-icon="lucide:coins" aria-hidden="true"></span> ${d.monto}</span>` : '';
+      a.innerHTML = `<figure class="card-figure"><img src="${d.fotoSrc}" alt="Foto de ${d.nombre}" class="card-img" loading="lazy">${rew}</figure><div class="card-body"><h3 class="card-name">${d.nombre}</h3><div class="card-detail"><span class="iconify" data-icon="lucide:map-pin" aria-hidden="true"></span><span>${d.lugar}, ${d.ciudad}</span></div><div class="card-detail"><span class="iconify" data-icon="lucide:phone" aria-hidden="true"></span><a href="tel:${d.contacto.replace(/\s/g, '')}" class="card-link">${d.contacto}</a></div>${d.desc ? `<p class="card-desc">${d.desc}</p>` : ''}<div class="card-actions"><button class="btn-found" aria-pressed="false" onclick="toggleFound(this)"><span class="iconify" data-icon="lucide:check" aria-hidden="true"></span><span class="btn-found-text">Marcar encontrado</span></button><button class="btn-edit" aria-label="Editar datos de ${d.nombre}" onclick="openEditModal(this)"><span class="iconify" data-icon="lucide:pencil" aria-hidden="true"></span> Editar</button></div></div>`;
+      grid.prepend(a); a.offsetHeight; a.classList.add('animate-fade-in-up');
+      const af = document.querySelector('.filter-btn[aria-pressed="true"]'); if (af && af.dataset.filter === 'encontrado') a.style.display = 'none';
+    }
+
+    // Toggle encontrado
+    function toggleFound(btn) {
+      const card = btn.closest('.cat-card'); const isF = btn.getAttribute('aria-pressed') === 'true'; const fig = card.querySelector('.card-figure'); const nm = card.querySelector('.card-name'); const tx = btn.querySelector('.btn-found-text'); const clean = card.dataset.nombre;
+      if (!isF) {
+        btn.setAttribute('aria-pressed', 'true'); card.dataset.estado = 'encontrado'; card.classList.add('card-found'); nm.innerHTML = `<s>${clean}</s>`;
+        if (!fig.querySelector('.badge-found')) { const b = document.createElement('span'); b.className = 'badge-found'; b.setAttribute('aria-label', 'Este gatito ya fue encontrado'); b.innerHTML = '<span class="iconify" data-icon="lucide:check-circle" aria-hidden="true"></span> ENCONTRADO'; fig.appendChild(b); }
+        btn.classList.add('btn-found-active'); btn.querySelector('.iconify').setAttribute('data-icon', 'lucide:undo-2'); tx.textContent = 'Desmarcar';
+        showToast('¡Hurra! ' + clean + ' fue marcado como encontrado');
+      } else {
+        btn.setAttribute('aria-pressed', 'false'); card.dataset.estado = 'perdido'; card.classList.remove('card-found'); nm.textContent = clean;
+        const b = fig.querySelector('.badge-found'); if (b) b.remove();
+        btn.classList.remove('btn-found-active'); btn.querySelector('.iconify').setAttribute('data-icon', 'lucide:check'); tx.textContent = 'Marcar encontrado';
+      }
+      const af = document.querySelector('.filter-btn[aria-pressed="true"]'); aplicarFiltro(af ? af.dataset.filter : 'todos');
+    }
+
+    // Filtros
+    const filterBtns = document.querySelectorAll('.filter-btn'); const noResults = document.getElementById('no-results');
+    filterBtns.forEach(b => b.addEventListener('click', () => { filterBtns.forEach(x => { x.setAttribute('aria-pressed', 'false'); x.classList.remove('active'); }); b.setAttribute('aria-pressed', 'true'); b.classList.add('active'); aplicarFiltro(b.dataset.filter); }));
+    function aplicarFiltro(f) { let c = 0; document.querySelectorAll('.cat-card').forEach(card => { const s = (f === 'todos' || card.dataset.estado === f); card.style.display = s ? '' : 'none'; if (s) c++; }); noResults.classList.toggle('hidden', c > 0); }
+
+    // Modal editar
+    const modal = document.getElementById('edit-modal'); let currentEditCard = null;
+    function openEditModal(btn) {
+      currentEditCard = btn.closest('.cat-card');
+      document.getElementById('edit-nombre').value = currentEditCard.dataset.nombre;
+      document.getElementById('edit-lugar').value = currentEditCard.dataset.lugar;
+      document.getElementById('edit-contacto').value = currentEditCard.dataset.contacto;
+      document.getElementById('edit-ciudad').value = currentEditCard.dataset.ciudad;
+      document.getElementById('edit-desc').value = currentEditCard.dataset.desc;
+      document.getElementById('edit-monto').value = currentEditCard.dataset.monto;
+      const cb = document.getElementById('edit-recompensa'); cb.checked = currentEditCard.dataset.recompensa === 'true';
+      document.getElementById('edit-recompensa-field').classList.toggle('hidden', !cb.checked);
+      document.getElementById('edit-checkbox-visual').classList.toggle('checkbox-checked', cb.checked);
+      editCurrentImg.src = currentEditCard.querySelector('.card-img').src; editCurrentPhoto.classList.remove('hidden');
+      editNewImageSelected = false; editFileInput.value = ''; editPreviewImg.src = ''; editPreviewDiv.classList.add('hidden'); editPlaceholder.classList.add('hidden');
+      modal.hidden = false; modal.offsetHeight; modal.classList.add('modal-open'); document.body.style.overflow = 'hidden'; document.getElementById('edit-nombre').focus();
+    }
+    function closeEditModal() { modal.classList.remove('modal-open'); document.body.style.overflow = ''; setTimeout(() => { modal.hidden = true; }, 300); if (currentEditCard) currentEditCard.querySelector('.btn-edit')?.focus(); }
+    document.getElementById('btn-cerrar-modal').addEventListener('click', closeEditModal);
+    document.getElementById('btn-cancelar-edit').addEventListener('click', closeEditModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeEditModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeEditModal(); });
+
+    // Guardar cambios
+    document.getElementById('form-editar').addEventListener('submit', e => {
+      e.preventDefault();
+      const nn = document.getElementById('edit-nombre').value.trim(), nl = document.getElementById('edit-lugar').value.trim(), nc = document.getElementById('edit-contacto').value.trim(), nci = document.getElementById('edit-ciudad').value(), nd = document.getElementById('edit-desc').value.trim(), nr = document.getElementById('edit-recompensa').checked, nm = document.getElementById('edit-monto').value.trim();
+      if (!nn || !nl || !nc) { showToast('Nombre, lugar y teléfono son obligatorios', true); return; }
+      currentEditCard.dataset.nombre = nn; currentEditCard.dataset.lugar = nl; currentEditCard.dataset.ciudad = nci; currentEditCard.dataset.contacto = nc; currentEditCard.dataset.desc = nd; currentEditCard.dataset.recompensa = nr ? 'true' : 'false'; currentEditCard.dataset.monto = nm;
+      const isF = currentEditCard.dataset.estado === 'encontrado';
+      currentEditCard.querySelector('.card-name').innerHTML = isF ? `<s>${nn}</s>` : nn;
+      const det = currentEditCard.querySelectorAll('.card-detail span:last-child');
+      if (det[0]) det[0].textContent = `${nl}, ${nci}`;
+      if (det[1]) { det[1].textContent = nc; det[1].closest('.card-detail').querySelector('a').href = `tel:${nc.replace(/\s/g, '')}`; }
+      const de = currentEditCard.querySelector('.card-desc');
+      if (de) de.textContent = nd; else if (nd) { const p = document.createElement('p'); p.className = 'card-desc'; p.textContent = nd; currentEditCard.querySelector('.card-actions').before(p); }
+      if (editNewImageSelected && editPreviewImg.src) { const img = currentEditCard.querySelector('.card-img'); img.src = editPreviewImg.src; img.alt = `Foto de ${nn}, gatito perdido en ${nl}`; }
+      const fig = currentEditCard.querySelector('.card-figure'); let rb = fig.querySelector('.badge-reward');
+      if (nr && nm) { if (rb) { rb.innerHTML = `<span class="iconify" data-icon="lucide:coins" aria-hidden="true"></span> ${nm}`; rb.setAttribute('aria-label', `Hay recompensa de ${nm}`); } else { rb = document.createElement('span'); rb.className = 'badge-reward'; rb.setAttribute('aria-label', `Hay recompensa de ${nm}`); rb.innerHTML = `<span class="iconify" data-icon="lucide:coins" aria-hidden="true"></span> ${nm}`; fig.appendChild(rb); } } else { if (rb) rb.remove(); }
+      currentEditCard.querySelector('.btn-edit').setAttribute('aria-label', `Editar datos de ${nn}`);
+      closeEditModal(); showToast('¡Los datos de ' + nn + ' se actualizaron correctamente!');
+    });
+
+    // Toast
+    const toast = document.getElementById('toast'), toastMsg = document.getElementById('toast-message'); let toastTimer;
+    function showToast(msg, isErr = false) { clearTimeout(toastTimer); toastMsg.textContent = msg; toast.style.borderColor = isErr ? 'rgba(248,113,113,0.4)' : 'rgba(204,246,85,0.3)'; toast.style.color = isErr ? '#F87171' : '#CCF655'; toast.querySelector('.iconify').setAttribute('data-icon', isErr ? 'lucide:alert-circle' : 'lucide:check-circle'); toast.classList.add('show'); toastTimer = setTimeout(() => toast.classList.remove('show'), 4000); }
+
+    // Animaciones scroll
+    if ('IntersectionObserver' in window) { const obs = new IntersectionObserver(en => { en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animate-fade-in-up'); obs.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }); document.querySelectorAll('.animate-on-scroll').forEach(el => obs.observe(el)); } else { document.querySelectorAll('.animate-on-scroll').forEach(el => el.classList.add('animate-fade-in-up')); }
+  </script>
+</body>
+</html>

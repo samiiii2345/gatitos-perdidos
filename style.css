@@ -1,0 +1,560 @@
+/* ============================================
+   RESET Y VARIABLES CSS (Custom Properties)
+   Centralizar colores y tipografía facilita
+   cambios globales y asegura coherencia.
+   
+   PALETON DALTONICO-SEGURA:
+   - #CCF655 (lime) sobre #05080A (negro) = ~15:1
+   - Blanco sobre negro = ~21:1
+   - No dependemos de distinguir rojo/verde solos
+   ============================================ */
+:root {
+  --bg: #05080A;
+  --bg-alt: #0B0F13;
+  --surface: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --brand: #CCF655;
+  --brand-hover: #BCE34D;
+  --accent: #FACC15;
+  --danger: #F87171;
+  --text: #FFFFFF;
+  --text-70: rgba(255, 255, 255, 0.7);
+  --text-50: rgba(255, 255, 255, 0.5);
+  --text-30: rgba(255, 255, 255, 0.3);
+  --font-main: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-full: 9999px;
+}
+
+/* Reset básico para normalizar entre navegadores */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-main); font-weight: 300; background: var(--bg); color: var(--text); line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ============================================
+   ACCESIBILIDAD: FOCO VISIBLE Y REDUCED MOTION
+   :focus-visible muestra el foco solo al navegar
+   con teclado (Tab), no al hacer clic con ratón.
+   @media prefers-reduced-motion: desactiva todas
+   las animaciones si el usuario lo configuró en
+   su sistema operativo.
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-on-scroll, .animate-fade-in-up { opacity: 1 !important; transform: none !important; }
+}
+
+/* ============================================
+   UTILIDADES
+   .sr-only: oculta visualmente PERO sigue siendo
+   leído por lectores de pantalla. Esencial para
+   los <input type="file"> reales que están
+   detrás de las zonas de subida custom.
+   .hidden: display:none para elementos que no
+   deben existir en ningún contexto.
+   ============================================ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); border: 0;
+}
+.hidden { display: none !important; }
+
+/* Skip link: aparece solo al tabular */
+.skip-link {
+  position: absolute; top: -100%; left: 1rem; z-index: 9999;
+  padding: 0.75rem 1.5rem; background: var(--brand);
+  color: var(--bg); font-weight: 500;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+
+/* ============================================
+   HEADER Y NAVEGACIÓN
+   Flexbox alinea logo, links y botón CTA.
+   backdrop-filter crea efecto vidrio al scroll.
+   ============================================ */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  transition: all 0.3s; border-bottom: 1px solid transparent;
+}
+.nav-scrolled {
+  background: rgba(5, 8, 10, 0.85) !important;
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border-bottom-color: var(--border) !important;
+}
+.nav-container {
+  max-width: 90rem; margin: 0 auto; padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo-icon {
+  width: 2.5rem; height: 2.5rem; border-radius: 0.75rem;
+  background: var(--brand); display: flex; align-items: center;
+  justify-content: center; color: var(--bg); font-size: 1.25rem;
+  transition: transform 0.3s;
+}
+.logo:hover .logo-icon { transform: scale(1.1); }
+.logo-text { font-weight: 500; font-size: 1.125rem; letter-spacing: -0.02em; }
+.nav-links { display: none; gap: 2rem; }
+.nav-links a { font-size: 0.875rem; font-weight: 300; color: var(--text-70); transition: color 0.3s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { display: none; }
+
+/* Hamburguesa: 3 barras que se animan a X */
+.menu-toggle {
+  display: flex; flex-direction: column; gap: 6px;
+  background: none; border: none; cursor: pointer; padding: 0.5rem;
+}
+.bar { display: block; width: 1.25rem; height: 1px; background: var(--text); transition: all 0.3s; }
+.bar-short { width: 0.75rem; margin-left: auto; }
+
+/* Desktop: mostrar links, ocultar hamburguesa */
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+  .nav-cta { display: inline-flex; }
+  .menu-toggle { display: none; }
+}
+
+/* Menú móvil: overlay con transición slide */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(5, 8, 10, 0.97); backdrop-filter: blur(20px);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2rem;
+  transform: translateX(100%); transition: transform 0.3s ease;
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-link { font-size: 1.5rem; font-weight: 300; color: var(--text-70); transition: color 0.3s; }
+.mobile-link:hover { color: var(--brand); }
+
+
+/* ============================================
+   BOTONES
+   No dependen solo del color para distinguirse:
+   usan icono, forma (relleno vs borde), tamaño
+   y texto diferente (WCAG 1.4.1).
+   ============================================ */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--brand); color: var(--bg); font-weight: 500;
+  font-size: 0.875rem; padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full); border: none;
+  cursor: pointer; transition: all 0.3s; font-family: var(--font-main);
+}
+.btn-primary:hover {
+  background: var(--brand-hover); transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(204, 246, 85, 0.3);
+}
+.btn-lg { padding: 1rem 2rem; font-size: 1rem; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-weight: 300; font-size: 0.875rem; padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full); border: 1px solid var(--border);
+  color: var(--text-70); background: transparent;
+  cursor: pointer; transition: all 0.3s; font-family: var(--font-main);
+}
+.btn-outline:hover { border-color: var(--border-hover); color: var(--text); }
+
+
+/* ============================================
+   HERO SECTION
+   Centrado vertical con Flexbox.
+   Tipografía mixta: Inter (sans) + Playfair (serif).
+   ============================================ */
+.hero {
+  position: relative; min-height: 100vh; display: flex;
+  align-items: center; overflow: hidden; padding: 7rem 1.5rem 4rem;
+}
+/* Grid de fondo decorativo con gradiente radial como máscara */
+.hero-bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
+}
+/* Esfera de luz difusa decorativa */
+.hero-glow {
+  position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%);
+  width: 600px; height: 600px; background: rgba(204, 246, 85, 0.05);
+  filter: blur(120px); border-radius: 50%; pointer-events: none;
+}
+.hero-container { position: relative; z-index: 10; max-width: 90rem; margin: 0 auto; text-align: center; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem; border-radius: var(--radius-full);
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-70); margin-bottom: 2rem;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); animation: pulse-glow 2s infinite; }
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px rgba(204,246,85,0.4); }
+  50% { box-shadow: 0 0 12px rgba(204,246,85,0.8); }
+}
+/* clamp() para tipografía fluida sin media queries */
+.hero-title { font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+.title-accent { font-family: var(--font-serif); font-style: italic; color: var(--brand); }
+.hero-subtitle { font-size: 1.125rem; font-weight: 300; line-height: 1.7; color: var(--text-70); max-width: 40rem; margin: 0 auto 2.5rem; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+
+
+/* ============================================
+   SECCIONES GENERALES
+   ============================================ */
+.section { padding: 6rem 1.5rem; }
+.section-alt { background: var(--bg-alt); }
+.section-container { max-width: 90rem; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-label { display: block; font-size: 0.75rem; font-family: monospace; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-30); margin-bottom: 1rem; }
+.section-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.section-desc { font-size: 1.125rem; font-weight: 300; color: var(--text-50); max-width: 40rem; margin: 0 auto; }
+
+
+/* ============================================
+   PASOS (CÓMO FUNCIONA)
+   CSS Grid auto-fit para responsive sin MQ extra.
+   ============================================ */
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.step-card {
+  padding: 2rem; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface);
+  transition: all 0.5s; position: relative; overflow: hidden;
+}
+.step-card:hover { border-color: var(--border-hover); }
+.step-number { font-size: 4rem; font-weight: 100; color: rgba(255,255,255,0.06); position: absolute; top: 0.5rem; right: 1rem; line-height: 1; }
+.step-icon {
+  width: 3rem; height: 3rem; border-radius: 0.75rem;
+  background: rgba(204, 246, 85, 0.1); display: flex;
+  align-items: center; justify-content: center;
+  color: var(--brand); font-size: 1.5rem; margin-bottom: 1.5rem;
+}
+.step-title { font-size: 1.125rem; font-weight: 400; margin-bottom: 0.75rem; }
+.step-text { font-size: 0.875rem; color: var(--text-50); line-height: 1.6; }
+
+
+/* ============================================
+   ESTADÍSTICAS
+   Flexbox con separadores verticales.
+   ============================================ */
+.stats-section {
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden; padding: 4rem 1.5rem;
+}
+/* Línea de luz animada que recorre la sección */
+.stats-beam {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(204,246,85,0.15), transparent);
+  animation: beam 6s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+@keyframes beam { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+.stats-container {
+  max-width: 90rem; margin: 0 auto; display: flex; flex-wrap: wrap;
+  justify-content: space-around; align-items: center; gap: 2rem;
+  position: relative; z-index: 1;
+}
+.stat-item { text-align: center; flex: 1 1 150px; }
+.stat-number { font-size: 2.5rem; font-weight: 400; letter-spacing: -0.02em; }
+.stat-label { font-size: 0.875rem; color: var(--text-50); margin-top: 0.25rem; }
+.stat-divider { width: 1px; height: 3rem; background: linear-gradient(to bottom, transparent, var(--border), transparent); }
+
+
+/* ============================================
+   FORMULARIOS
+   Grid responsivo: 1 columna móvil, 2 desktop.
+   Inputs con borde sutil que se ilumina al foco.
+   ============================================ */
+.report-form { max-width: 60rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+.form-group-full { grid-column: 1 / -1; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+
+.form-label { display: block; font-size: 0.875rem; font-weight: 400; color: var(--text-70); margin-bottom: 0.5rem; }
+.form-label-inline { display: inline; margin-bottom: 0; margin-right: 0.5rem; }
+.text-muted { color: var(--text-30); font-weight: 300; }
+.required { color: var(--brand); }
+
+.form-input {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 0.75rem; padding: 0.875rem 1rem; font-size: 0.875rem;
+  font-family: var(--font-main); font-weight: 300; color: var(--text);
+  transition: all 0.3s;
+}
+.form-input::placeholder { color: var(--text-30); }
+/* Estado de foco accesible (además del :focus-visible global) */
+.form-input:focus { outline: none; border-color: rgba(204,246,85,0.5); box-shadow: 0 0 0 1px rgba(204,246,85,0.3); }
+/* Estado de error */
+.form-input.input-error { border-color: rgba(248,113,113,0.5); }
+
+/* Select custom con flecha SVG como fondo */
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='rgba(255,255,255,0.4)' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center;
+  padding-right: 2.5rem; cursor: pointer;
+}
+.form-textarea { resize: vertical; min-height: 80px; }
+.form-input-sm { max-width: 12rem; display: inline-block; }
+.form-error { font-size: 0.75rem; color: var(--danger); margin-top: 0.25rem; }
+.form-actions { display: flex; justify-content: center; margin-top: 1rem; }
+.form-actions-row { justify-content: flex-end; gap: 1rem; }
+
+
+/* ============================================
+   CHECKBOX CUSTOM
+   El <input> real está oculto con .sr-only pero
+   sigue siendo accesible. El div visual es solo
+   decorativo y recibe el estilo del estado.
+   ============================================ */
+.checkbox-label { display: inline-flex; align-items: center; gap: 0.75rem; cursor: pointer; }
+.checkbox-visual {
+  width: 1.25rem; height: 1.25rem; border-radius: 4px;
+  border: 1px solid var(--border); display: flex; align-items: center;
+  justify-content: center; transition: all 0.2s; background: var(--surface);
+}
+.checkbox-checked { background: var(--brand); border-color: var(--brand); }
+.check-icon { color: var(--bg); font-size: 0.875rem; opacity: 0; transition: opacity 0.2s; }
+.checkbox-checked .check-icon { opacity: 1; }
+.checkbox-text { font-size: 0.875rem; color: var(--text-70); }
+.recompensa-field { margin-top: 0.75rem; padding-left: 2rem; }
+
+
+/* ============================================
+   ZONA DE SUBIDA DE FOTOS
+   Border dashed que cambia al hacer hover/drag.
+   FileReader genera preview local (no sube a server).
+   ============================================ */
+.upload-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 2.5rem; text-align: center; cursor: pointer;
+  transition: all 0.3s; background: var(--surface);
+}
+.upload-zone:hover, .upload-zone:focus-visible { border-color: var(--text-30); }
+.upload-zone.drag-over { border-color: var(--brand); background: rgba(204,246,85,0.05); }
+.upload-zone-sm { padding: 1.5rem; }
+.upload-icon { font-size: 2.5rem; color: var(--text-30); margin-bottom: 0.75rem; }
+.upload-icon-sm { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.upload-text { font-size: 0.875rem; color: var(--text-50); }
+.upload-text-sm { font-size: 0.75rem; color: var(--text-50); }
+.upload-hint { font-size: 0.75rem; color: var(--text-30); margin-top: 0.5rem; }
+.upload-preview { position: relative; }
+.preview-img { max-height: 200px; width: auto; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+
+/* Botón X para quitar foto */
+.btn-remove-photo {
+  position: absolute; top: -0.5rem; right: calc(50% - 100px);
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--danger); color: white; border: 2px solid var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform 0.2s;
+}
+.btn-remove-photo:hover { transform: scale(1.1); }
+
+/* Indicador de "foto actual" en el modal de editar */
+.edit-current-photo { text-align: center; }
+.edit-current-img { max-height: 150px; width: auto; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--border); opacity: 0.7; }
+.edit-current-label { font-size: 0.7rem; color: var(--text-30); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+
+/* ============================================
+   CATÁLOGO Y TARJETAS DE GATITOS
+   CSS Grid auto-fill: responsive sin media queries.
+   
+   ESTADO "ENCONTRADO" (ACCESIBLE):
+   No usa solo color para indicar el estado.
+   También aplica: overlay oscuro, badge de texto,
+   nombre tachado (<s>) y cambio de opacidad.
+   Esto cumple WCAG 1.4.1 (uso del color).
+   ============================================ */
+
+/* Filtros: botones toggle con aria-pressed */
+.filters { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.filter-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1.25rem; border-radius: var(--radius-full);
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text-50); font-size: 0.875rem; font-family: var(--font-main);
+  cursor: pointer; transition: all 0.3s;
+}
+.filter-btn:hover { border-color: var(--border-hover); color: var(--text); }
+.filter-btn.active { background: var(--brand); color: var(--bg); border-color: var(--brand); font-weight: 500; }
+
+/* Grid de tarjetas */
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.no-results { text-align: center; padding: 3rem; color: var(--text-30); font-size: 1.125rem; }
+.no-results .iconify { font-size: 2.5rem; display: block; margin: 0 auto 1rem; }
+
+/* Tarjeta individual */
+.cat-card {
+  border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); overflow: hidden;
+  transition: all 0.5s; display: flex; flex-direction: column;
+}
+.cat-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+
+/* --- ESTADO ENCONTRADO (no solo color) --- */
+.card-found { position: relative; }
+.card-found .card-figure::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(5, 8, 10, 0.6); z-index: 1; pointer-events: none;
+}
+.card-found .card-body { opacity: 0.6; }
+.card-found .badge-found { position: relative; z-index: 2; }
+
+/* Imagen de la tarjeta con zoom al hover */
+.card-figure { position: relative; height: 200px; overflow: hidden; }
+.card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+.cat-card:hover .card-img { transform: scale(1.05); }
+
+/* Badge de recompensa: amarillo (no verde/rojo, daltónico-seguro) */
+.badge-reward {
+  position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2;
+  background: rgba(250, 204, 21, 0.9); color: #000;
+  font-size: 0.75rem; font-weight: 500; padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full); display: flex; align-items: center; gap: 0.25rem;
+}
+
+/* Badge "ENCONTRADO": grande, centrado, con icono + texto */
+.badge-found {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--brand); color: var(--bg); font-size: 1.25rem; font-weight: 600;
+  padding: 0.75rem 1.5rem; border-radius: var(--radius-full);
+  display: flex; align-items: center; gap: 0.5rem;
+  letter-spacing: 0.05em; box-shadow: 0 0 30px rgba(204,246,85,0.4); z-index: 3;
+}
+
+/* Cuerpo de la tarjeta */
+.card-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1; }
+.card-name { font-size: 1.25rem; font-weight: 400; }
+.card-detail { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-50); }
+.card-link { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; transition: opacity 0.3s; }
+.card-link:hover { opacity: 0.8; }
+.card-desc { font-size: 0.8rem; color: var(--text-50); line-height: 1.5; margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+.card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+
+/* Botón "Marcar encontrado": toggle visual */
+.btn-found {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: transparent; color: var(--text-70); font-size: 0.8rem;
+  font-family: var(--font-main); cursor: pointer; transition: all 0.3s;
+}
+.btn-found:hover { border-color: var(--brand); color: var(--brand); }
+.btn-found-active { background: rgba(204,246,85,0.1); border-color: rgba(204,246,85,0.3); color: var(--brand); }
+
+/* Botón "Editar" */
+.btn-edit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.6rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: transparent; color: var(--text-50); font-size: 0.8rem;
+  font-family: var(--font-main); cursor: pointer; transition: all 0.3s;
+}
+.btn-edit:hover { border-color: var(--text-30); color: var(--text); }
+
+
+/* ============================================
+   MODAL DE EDICIÓN
+   Overlay oscuro + contenedor centrado.
+   role="dialog" exige manejo de foco y Escape.
+   ============================================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem; opacity: 0; visibility: hidden; transition: all 0.3s;
+}
+.modal-open { opacity: 1; visibility: visible; }
+.modal-container {
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-radius: var(--radius); width: 100%; max-width: 40rem;
+  max-height: 90vh; overflow-y: auto; padding: 2rem;
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: 1.5rem; font-weight: 400; }
+.btn-close-modal {
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text-50); display: flex; align-items: center;
+  justify-content: center; cursor: pointer; transition: all 0.3s; font-size: 1.25rem;
+}
+.btn-close-modal:hover { background: var(--surface); color: var(--text); }
+
+
+/* ============================================
+   FOOTER
+   Grid responsivo para columnas del pie.
+   ============================================ */
+.site-footer { border-top: 1px solid var(--border); padding: 4rem 1.5rem 2rem; background: var(--bg); }
+.footer-container {
+  max-width: 90rem; margin: 0 auto; display: grid;
+  grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 3rem;
+}
+@media (min-width: 768px) { .footer-container { grid-template-columns: 2fr 1fr 1fr; } }
+.footer-desc { font-size: 0.875rem; color: var(--text-50); line-height: 1.6; margin-top: 1rem; max-width: 20rem; }
+.footer-heading { font-size: 0.75rem; font-family: monospace; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-30); margin-bottom: 1rem; }
+.footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-links a { font-size: 0.875rem; font-weight: 300; color: var(--text-50); transition: color 0.3s; }
+.footer-links a:hover { color: var(--text); }
+.footer-contact-item { display: flex; align-items: center; gap: 0.5rem; }
+.footer-bottom {
+  max-width: 90rem; margin: 0 auto; padding-top: 2rem;
+  border-top: 1px solid var(--border); display: flex;
+  flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.footer-copy, .footer-legal a { font-size: 0.75rem; color: var(--text-30); }
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a:hover { color: var(--text-50); }
+
+
+/* ============================================
+   TOAST (notificación flotante)
+   Aparece abajo a la derecha con animación.
+   ============================================ */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+  padding: 1rem 1.5rem; border-radius: 0.75rem;
+  background: var(--bg-alt); border: 1px solid rgba(204,246,85,0.3);
+  color: var(--brand); font-size: 0.875rem; font-weight: 400;
+  display: flex; align-items: center; gap: 0.75rem;
+  transform: translateY(120%); opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); max-width: 22rem;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+
+/* ============================================
+   ANIMACIONES DE ENTRADA AL SCROLL
+   ============================================ */
+.animate-on-scroll { opacity: 0; }
+.animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Spinner de carga para botones */
+.animate-spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
